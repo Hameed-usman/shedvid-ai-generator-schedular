@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Sparkles, Menu } from 'lucide-react';
+import { SignedIn, SignedOut, UserButton } from '@clerk/nextjs';
 
 export default function Header() {
     return (
@@ -19,12 +20,23 @@ export default function Header() {
                 </nav>
 
                 <div className="flex items-center gap-4">
-                    <Link href="/login" className="hidden md:block text-sm font-medium text-gray-300 hover:text-white transition-colors">
-                        Login
-                    </Link>
-                    <Link href="/signup" className="px-5 py-2 rounded-full bg-purple-600 hover:bg-purple-700 text-white text-sm font-medium transition-all shadow-[0_0_20px_-5px_#7042f8] hover:shadow-[0_0_25px_-5px_#7042f8]">
-                        Get Started
-                    </Link>
+                    <SignedIn>
+                        <UserButton
+                            appearance={{
+                                elements: {
+                                    avatarBox: "w-10 h-10"
+                                }
+                            }}
+                        />
+                    </SignedIn>
+                    <SignedOut>
+                        <Link href="/sign-in" className="hidden md:block text-sm font-medium text-gray-300 hover:text-white transition-colors">
+                            Login
+                        </Link>
+                        <Link href="/sign-up" className="px-5 py-2 rounded-full bg-purple-600 hover:bg-purple-700 text-white text-sm font-medium transition-all shadow-[0_0_20px_-5px_#7042f8] hover:shadow-[0_0_25px_-5px_#7042f8]">
+                            Get Started
+                        </Link>
+                    </SignedOut>
                     <button className="md:hidden text-white">
                         <Menu className="w-6 h-6" />
                     </button>
