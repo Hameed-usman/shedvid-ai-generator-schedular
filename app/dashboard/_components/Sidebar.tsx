@@ -39,9 +39,11 @@ export default function Sidebar() {
 
             {/* Create New Series Button */}
             <div className="px-4 py-6">
-                <Button className="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white shadow-lg shadow-indigo-500/20 border-0 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98]">
-                    <Plus className="mr-2 h-4 w-4" /> Create New Series
-                </Button>
+                <Link href="/dashboard/create">
+                    <Button className="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white shadow-lg shadow-indigo-500/20 border-0 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98]">
+                        <Plus className="mr-2 h-4 w-4" /> Create New Series
+                    </Button>
+                </Link>
             </div>
 
             {/* Sidebar Options */}

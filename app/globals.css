@@ -37,20 +37,30 @@ body {
 .text-gradient {
   background: linear-gradient(135deg, #fff 0%, #b4b4b4 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-gradient-primary {
   background: linear-gradient(135deg, #7042f8 0%, #00bcd4 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 /* Animations */
 @keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0px); }
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
 }
 
 .animate-float {
@@ -58,11 +68,78 @@ body {
 }
 
 @keyframes glow {
-  0% { box-shadow: 0 0 20px -10px var(--primary-glow); }
-  50% { box-shadow: 0 0 40px 0px var(--primary-glow); }
-  100% { box-shadow: 0 0 20px -10px var(--primary-glow); }
+  0% {
+    box-shadow: 0 0 20px -10px var(--primary-glow);
+  }
+
+  50% {
+    box-shadow: 0 0 40px 0px var(--primary-glow);
+  }
+
+  100% {
+    box-shadow: 0 0 20px -10px var(--primary-glow);
+  }
 }
 
 .animate-glow {
   animation: glow 4s ease-in-out infinite;
+}
+
+/* Caption Animations */
+@keyframes caption-pop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes caption-slide-up {
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes caption-bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes caption-neon {
+
+  0%,
+  100% {
+    text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px var(--primary);
+  }
+
+  50% {
+    text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px var(--primary);
+  }
+}
+
+@keyframes caption-typewriter {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
 }
