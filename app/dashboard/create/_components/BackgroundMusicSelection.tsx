@@ -78,17 +78,18 @@ export default function BackgroundMusicSelection({
             <ScrollArea className="h-[450px] pr-4">
                 <div className="grid grid-cols-1 gap-3">
                     {MUSIC_TRACKS.map((track) => (
-                        <div
+                        <Button
+                            variant="ghost"
                             key={track.id}
                             onClick={() => onMusicSelect(track.url)}
                             className={cn(
-                                "flex items-center justify-between p-4 rounded-xl border-2 transition-all duration-300 cursor-pointer bg-slate-900/40 group hover:bg-slate-900/60 backdrop-blur-sm",
+                                "w-full h-auto flex items-center justify-between p-4 rounded-xl border-2 transition-all duration-300 cursor-pointer bg-slate-900/40 group hover:bg-slate-900/60 backdrop-blur-sm",
                                 selectedMusicUrl === track.url
                                     ? "border-indigo-500 shadow-[0_0_15px_rgba(99,102,241,0.15)] bg-slate-900"
                                     : "border-slate-800 hover:border-slate-700"
                             )}
                         >
-                            <div className="flex items-center gap-4">
+                            <div className="flex items-center gap-4 text-left">
                                 <div className={cn(
                                     "w-10 h-10 rounded-full flex items-center justify-center transition-colors relative",
                                     selectedMusicUrl === track.url ? "bg-indigo-500/20 text-indigo-400" : "bg-slate-800 text-slate-400 group-hover:bg-slate-700 group-hover:text-slate-300"
@@ -113,21 +114,28 @@ export default function BackgroundMusicSelection({
                                 </div>
                             </div>
 
-                            <Button
-                                size="icon"
-                                variant="ghost"
+                            <div
+                                role="button"
+                                tabIndex={0}
                                 className={cn(
-                                    "h-9 w-9 rounded-full bg-slate-800 hover:bg-indigo-600 hover:text-white transition-all z-10",
+                                    "h-9 w-9 rounded-full bg-slate-800 hover:bg-indigo-600 hover:text-white transition-all z-10 flex items-center justify-center",
                                     playingTrackId === track.id && "bg-indigo-600 text-white animate-pulse"
                                 )}
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     togglePreview(track);
                                 }}
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter" || e.key === " ") {
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        togglePreview(track);
+                                    }
+                                }}
                             >
                                 {playingTrackId === track.id ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 ml-0.5" />}
-                            </Button>
-                        </div>
+                            </div>
+                        </Button>
                     ))}
                 </div>
             </ScrollArea>

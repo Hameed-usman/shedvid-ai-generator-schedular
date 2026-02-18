@@ -79,12 +79,40 @@ export default function CreateNewSeriesPage() {
         return false;
     };
 
+    const [loading, setLoading] = useState(false);
+
     const handleSchedule = async () => {
-        console.log("Scheduling Series:", formData);
-        // Implement submission logic here
-        // For now, redirect or show success
-        alert("Series Scheduled Successfully!");
-        window.location.href = '/dashboard';
+        setLoading(true);
+        try {
+            const response = await fetch('/api/video-series', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData),
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.error || 'Failed to create series');
+            }
+
+            // Success
+            // Use window.location for hard reload or router.push if using router hook (need to import useRouter)
+            // Ideally we should import { useRouter } from 'next/navigation' at the top
+            // But preserving existing patterns, let's use router if available, or window.location as fallback
+            // Adding a simple toast or alert before redirect
+
+            // Clear local storage
+            localStorage.removeItem('vidmaxx-form-data');
+
+            window.location.href = '/dashboard';
+        } catch (error: any) {
+            console.error(error);
+            alert(`Error scheduling series: ${error.message}`);
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -154,8 +182,8 @@ export default function CreateNewSeriesPage() {
                     onNext={activeStep === 6 ? handleSchedule : handleNext}
                     onBack={handleBack}
                     backVisible={activeStep > 1}
-                    nextDisabled={isNextDisabled()}
-                    nextLabel={activeStep === 6 ? "Schedule" : "Continue"}
+                    nextDisabled={isNextDisabled() || loading}
+                    nextLabel={loading ? "Scheduling..." : (activeStep === 6 ? "Schedule" : "Continue")}
                 />
             </div>
         </div>

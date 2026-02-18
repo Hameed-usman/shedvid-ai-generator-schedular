@@ -11,7 +11,6 @@ export default function CreationStepper({ activeStep }: CreationStepperProps) {
         { number: 2, label: "Voice" },
         { number: 3, label: "Music" },
         { number: 4, label: "Visuals" },
-        { number: 4, label: "Visuals" },
         { number: 5, label: "Captions" },
         { number: 6, label: "Details" },
     ];

@@ -67,9 +67,17 @@ export default function NicheSelection({ onNicheSelect, selectedNiche }: NicheSe
                         {AVAILABLE_NICHES.map((niche) => (
                             <div
                                 key={niche.id}
+                                role="button"
+                                tabIndex={0}
                                 onClick={() => onNicheSelect(niche.label)}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                        e.preventDefault();
+                                        onNicheSelect(niche.label);
+                                    }
+                                }}
                                 className={cn(
-                                    "relative p-4 rounded-xl border-2 transition-all duration-200 cursor-pointer bg-gradient-to-br group",
+                                    "relative p-4 rounded-xl border-2 transition-all duration-200 cursor-pointer bg-gradient-to-br group focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-slate-950",
                                     niche.color,
                                     selectedNiche === niche.label
                                         ? "border-sky-500 shadow-[0_0_15px_rgba(14,165,233,0.3)] scale-[1.02]"

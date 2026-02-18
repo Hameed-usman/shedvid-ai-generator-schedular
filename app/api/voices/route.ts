@@ -8,7 +8,7 @@ export async function GET() {
         // These are real DeepGram Aura voices
         const fallbackVoices = [
             {
-                model_uuid: "e96c612e-1b32-4d2c-80a9-1c9c3e9c4f1a",
+                id: "e96c612e-1b32-4d2c-80a9-1c9c3e9c4f1a",
                 name: "Asteria",
                 language: "English (US)",
                 gender: "Female",
@@ -16,7 +16,7 @@ export async function GET() {
                 preview_url: "https://static.deepgram.com/examples/aura-asteria-en.mp3"
             },
             {
-                model_uuid: "694f3871-337c-4024-846d-3f885e3532c1",
+                id: "694f3871-337c-4024-846d-3f885e3532c1",
                 name: "Orion",
                 language: "English (US)",
                 gender: "Male",
@@ -24,7 +24,7 @@ export async function GET() {
                 preview_url: "https://static.deepgram.com/examples/aura-orion-en.mp3"
             },
             {
-                model_uuid: "d6b0559b-1662-42c2-aa6b-07222471694f",
+                id: "d6b0559b-1662-42c2-aa6b-07222471694f",
                 name: "Arcas",
                 language: "English (US)",
                 gender: "Male",
@@ -32,7 +32,7 @@ export async function GET() {
                 preview_url: "https://static.deepgram.com/examples/aura-arcas-en.mp3"
             },
             {
-                model_uuid: "fsc612e-1b32-4d2c-80a9-1c9c3e9c4f1a",
+                id: "fsc612e-1b32-4d2c-80a9-1c9c3e9c4f1a",
                 name: "Luna",
                 language: "English (US)",
                 gender: "Female",
@@ -40,7 +40,7 @@ export async function GET() {
                 preview_url: "https://static.deepgram.com/examples/aura-luna-en.mp3"
             },
             {
-                model_uuid: "ang-1b32-4d2c-80a9-1c9c3e9c4f1a",
+                id: "ang-1b32-4d2c-80a9-1c9c3e9c4f1a",
                 name: "Angus",
                 language: "English (Ireland)",
                 gender: "Male",

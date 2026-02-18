@@ -151,9 +151,18 @@ export default function CaptionStyleSelection({ onStyleSelect, selectedStyleId }
                 {styles.map((style) => (
                     <div
                         key={style.id}
+                        role="button"
+                        tabIndex={0}
+                        aria-pressed={selectedStyleId === style.id}
                         onClick={() => onStyleSelect(style.id)}
+                        onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                onStyleSelect(style.id);
+                            }
+                        }}
                         className={cn(
-                            "group cursor-pointer rounded-xl border-2 transition-all duration-300 relative overflow-hidden bg-slate-900/40 p-1",
+                            "group cursor-pointer rounded-xl border-2 transition-all duration-300 relative overflow-hidden bg-slate-900/40 p-1 text-left focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-slate-950",
                             selectedStyleId === style.id
                                 ? "border-indigo-500 shadow-[0_0_20px_rgba(99,102,241,0.3)] bg-slate-800/60"
                                 : "border-slate-800 hover:border-slate-600 hover:bg-slate-800/40"

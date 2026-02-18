@@ -15,19 +15,32 @@ export async function GET() {
             headers['Authorization'] = `Bearer ${apiKey}`;
         }
 
-        const response = await fetch('https://api.sws.speechify.com/v1/voices', {
-            headers,
-        });
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
 
-        if (!response.ok) {
-            // Fallback or specific error handling
-            const errorText = await response.text();
-            console.error('Speechify API Error:', response.status, errorText);
-            return NextResponse.json({ error: 'Failed to fetch voices' }, { status: response.status });
+        try {
+            const response = await fetch('https://api.sws.speechify.com/v1/voices', {
+                headers,
+                signal: controller.signal,
+            });
+            clearTimeout(timeoutId);
+
+            if (!response.ok) {
+                // Fallback or specific error handling
+                const errorText = await response.text();
+                console.error('Speechify API Error:', response.status, errorText);
+                return NextResponse.json({ error: 'Failed to fetch voices' }, { status: response.status });
+            }
+
+            const data = await response.json();
+            return NextResponse.json(data);
+        } catch (error: any) {
+            clearTimeout(timeoutId);
+            if (error.name === 'AbortError') {
+                return NextResponse.json({ error: 'Request timed out' }, { status: 504 });
+            }
+            throw error; // Re-throw to be caught by outer catch
         }
-
-        const data = await response.json();
-        return NextResponse.json(data);
     } catch (error) {
         console.error('Error fetching voices:', error);
         return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
